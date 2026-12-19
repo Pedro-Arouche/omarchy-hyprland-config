@@ -4,7 +4,7 @@ local v = require("variables")
 o.bind(v.appMod .. " + B", "Browser", v.browser)
 o.bind("SUPER + RETURN", "Terminal", v.terminal)
 o.bind(v.appMod .. " + M", "Music Player", v.musicPlayer)
-o.bind(v.appMod .. " + D", "Discord", "discord-canary")
+o.bind(v.appMod .. " + D", "Discord", "discord")
 o.bind(v.appMod .. " + F", "File manager", v.fileManager)
 o.bind(v.appMod .. " + R", "Foliate", "flatpak run com.github.johnfactotum.Foliate")
 o.bind(v.appMod .. " + S", "Local Send", "flatpak run org.localsend.localsend_app")
@@ -25,7 +25,8 @@ o.bind(v.winMod .. " + P", "Screenshot", "omarchy-capture-screenshot")
 
 
 -- omarchy menus
-o.bind("SUPER + SPACE", "Omarchy menu", "omarchy-menu toggle")
+o.bind("SUPER + SPACE", "App menu", { ipc = "omarchy.dock.apps" })
+o.bind("SUPER + CTRL + SPACE", "Omarchy menu", "omarchy-menu toggle")
 o.bind("SUPER + U", "Capture menu", "omarchy-menu toggle capture")
 o.bind("SUPER + N", "Dismiss last notification", "omarchy-shell notifications dismissOne")
 o.bind("SUPER + K", "Keybindings", "omarchy-menu-keybindings")
@@ -148,3 +149,14 @@ o.bind("SUPER + X", "Universal cut", universal_clipboard_shortcut("CTRL", "X"))
 o.bind("SUPER + CTRL + V", "Clipboard Manager", "omarchy-shell shell toggle omarchy.clipboard")
 
 
+
+-- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
+hl.unbind("SUPER + SHIFT + F")
+o.bind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })
+hl.unbind("SUPER + ALT + SHIFT + F")
+o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
+-- flea --default: end.
+
+-- flea --picker: begin. Written by `flea --picker`; `flea --picker off` removes the block whole.
+o.window("com.thisisgm.flea.picker", { tag = "+floating-window" })
+-- flea --picker: end.
