@@ -4,7 +4,7 @@ local v = require("variables")
 o.bind(v.appMod .. " + B", "Browser", v.browser)
 o.bind("SUPER + RETURN", "Terminal", v.terminal)
 o.bind(v.appMod .. " + M", "Music Player", v.musicPlayer)
-o.bind(v.appMod .. " + D", "Discord", "discord")
+o.bind(v.appMod .. " + D", "Discord", "rustcord")
 o.bind(v.appMod .. " + F", "File manager", v.fileManager)
 o.bind(v.appMod .. " + R", "Foliate", "flatpak run com.github.johnfactotum.Foliate")
 o.bind(v.appMod .. " + S", "Local Send", "flatpak run org.localsend.localsend_app")
@@ -30,6 +30,7 @@ o.bind("SUPER + CTRL + SPACE", "Omarchy menu", "omarchy-menu toggle")
 o.bind("SUPER + U", "Capture menu", "omarchy-menu toggle capture")
 o.bind("SUPER + N", "Dismiss last notification", "omarchy-shell notifications dismissOne")
 o.bind("SUPER + K", "Keybindings", "omarchy-menu-keybindings")
+o.bind("SUPER + I", "Install package", "omarchy-launch-floating-terminal-with-presentation omarchy-pkg-install")
 
 
 -- utilities

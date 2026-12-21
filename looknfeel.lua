@@ -35,8 +35,8 @@ hl.config({
   },
 })
 
-hl.window_rule({
-    name = "maximize-all",
-    match = { class = ".*" },
-    maximize = true,
-})
+-- hl.window_rule({
+--     name = "maximize-all",
+--     match = { class = ".*" },
+--     maximize = true,
+-- })
