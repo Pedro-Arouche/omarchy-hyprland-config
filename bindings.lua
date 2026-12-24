@@ -6,17 +6,16 @@ o.bind("SUPER + RETURN", "Terminal", v.terminal)
 o.bind(v.appMod .. " + M", "Music Player", v.musicPlayer)
 o.bind(v.appMod .. " + D", "Discord", "rustcord")
 o.bind(v.appMod .. " + F", "File manager", v.fileManager)
-o.bind(v.appMod .. " + R", "Foliate", "flatpak run com.github.johnfactotum.Foliate")
+o.bind(v.appMod .. " + R", "Tsumiru", "flatpak run app.tsumiru.Tsumiru")
 o.bind(v.appMod .. " + S", "Local Send", "flatpak run org.localsend.localsend_app")
-o.bind(v.appMod .. " + E", "Emacs client", "emacsclient -c -a 'emacs'")
 
 
 -- manage windows
 o.bind(v.winMod .. " + F", "Toggle fullscreen", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 o.bind(v.winMod .. " + X", "Close window", hl.dsp.window.close())
-o.bind(v.winMod .. " + I", "Toggle floating", hl.dsp.window.float({ action = "toggle"}))
-o.bind("SUPER + H", "Focus left", hl.dsp.focus({direction = "left"}))
-o.bind("SUPER + L", "Focus right", hl.dsp.focus({direction = "right"}))
+o.bind(v.winMod .. " + I", "Toggle floating", hl.dsp.window.float({ action = "toggle" }))
+o.bind("SUPER + H", "Focus left", hl.dsp.focus({ direction = "left" }))
+o.bind("SUPER + L", "Focus right", hl.dsp.focus({ direction = "right" }))
 o.bind("SUPER + SHIFT + L", "Swap window right", hl.dsp.window.swap({ direction = "right" }))
 o.bind("SUPER + SHIFT + H", "Swap window left", hl.dsp.window.swap({ direction = "left" }))
 o.bind(v.winMod .. " + Z", "WTF? hyprctl reload", hl.dsp.exec_cmd("hyprctl reload"))
@@ -35,113 +34,113 @@ o.bind("SUPER + I", "Install package", "omarchy-launch-floating-terminal-with-pr
 
 -- utilities
 local function send_shortcut_once(mods, key)
-  return function()
-    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+    return function()
+        hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
 
-    hl.timer(function()
-      hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
-    end, { timeout = 50, type = "oneshot" })
-  end
+        hl.timer(function()
+            hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+        end, { timeout = 50, type = "oneshot" })
+    end
 end
 
 -- Lean on the terminal tag from default/hypr/apps/terminals.lua so there's one
 -- definition of what counts as a terminal. Dynamic tags carry a trailing "*".
 local function active_window_is_terminal()
-  local window = hl.get_active_window()
-  if not window then
-    return false
-  end
-
-  for _, tag in ipairs(window.tags or {}) do
-    if tag:gsub("%*$", "") == "terminal" then
-      return true
+    local window = hl.get_active_window()
+    if not window then
+        return false
     end
-  end
 
-  return false
+    for _, tag in ipairs(window.tags or {}) do
+        if tag:gsub("%*$", "") == "terminal" then
+            return true
+        end
+    end
+
+    return false
 end
 
 local function universal_clipboard_shortcut(default_mods, default_key, terminal_mods, terminal_key)
-  return function()
-    if active_window_is_terminal() then
-      send_shortcut_once(terminal_mods, terminal_key)()
-    else
-      send_shortcut_once(default_mods, default_key)()
+    return function()
+        if active_window_is_terminal() then
+            send_shortcut_once(terminal_mods, terminal_key)()
+        else
+            send_shortcut_once(default_mods, default_key)()
+        end
     end
-  end
 end
 
 local function send_shortcut_once(mods, key)
-  return function()
-    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+    return function()
+        hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
 
-    hl.timer(function()
-      hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
-    end, { timeout = 50, type = "oneshot" })
-  end
+        hl.timer(function()
+            hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+        end, { timeout = 50, type = "oneshot" })
+    end
 end
 
 -- Lean on the terminal tag from default/hypr/apps/terminals.lua so there's one
 -- definition of what counts as a terminal. Dynamic tags carry a trailing "*".
 local function active_window_is_terminal()
-  local window = hl.get_active_window()
-  if not window then
-    return false
-  end
-
-  for _, tag in ipairs(window.tags or {}) do
-    if tag:gsub("%*$", "") == "terminal" then
-      return true
+    local window = hl.get_active_window()
+    if not window then
+        return false
     end
-  end
 
-  return false
+    for _, tag in ipairs(window.tags or {}) do
+        if tag:gsub("%*$", "") == "terminal" then
+            return true
+        end
+    end
+
+    return false
 end
 
 local function universal_clipboard_shortcut(default_mods, default_key, terminal_mods, terminal_key)
-  return function()
-    if active_window_is_terminal() then
-      send_shortcut_once(terminal_mods, terminal_key)()
-    else
-      send_shortcut_once(default_mods, default_key)()
+    return function()
+        if active_window_is_terminal() then
+            send_shortcut_once(terminal_mods, terminal_key)()
+        else
+            send_shortcut_once(default_mods, default_key)()
+        end
     end
-  end
 end
 local function send_shortcut_once(mods, key)
-  return function()
-    hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+    return function()
+        hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
 
-    hl.timer(function()
-      hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
-    end, { timeout = 50, type = "oneshot" })
-  end
+        hl.timer(function()
+            hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+        end, { timeout = 50, type = "oneshot" })
+    end
 end
 
 -- Lean on the terminal tag from default/hypr/apps/terminals.lua so there's one
 -- definition of what counts as a terminal. Dynamic tags carry a trailing "*".
 local function active_window_is_terminal()
-  local window = hl.get_active_window()
-  if not window then
-    return false
-  end
-
-  for _, tag in ipairs(window.tags or {}) do
-    if tag:gsub("%*$", "") == "terminal" then
-      return true
+    local window = hl.get_active_window()
+    if not window then
+        return false
     end
-  end
 
-  return false
+    for _, tag in ipairs(window.tags or {}) do
+        if tag:gsub("%*$", "") == "terminal" then
+            return true
+        end
+    end
+
+    return false
 end
 
 local function universal_clipboard_shortcut(default_mods, default_key, terminal_mods, terminal_key)
-  return function()
-    if active_window_is_terminal() then
-      send_shortcut_once(terminal_mods, terminal_key)()
-    else
-      send_shortcut_once(default_mods, default_key)()
+    return function()
+        if active_window_is_terminal() then
+            send_shortcut_once(terminal_mods, terminal_key)()
+        else
+            send_shortcut_once(default_mods, default_key)()
+        end
     end
-  end
 end
 
 o.bind("SUPER + C", "Universal copy", universal_clipboard_shortcut("CTRL", "C", "CTRL", "Insert"))

@@ -2,9 +2,8 @@ return {
     appMod = "SUPER + SHIFT",
     winMod = "SUPER + CTRL",
 
-    browser = "brave-origin",
+    browser = "zen-browser",
     terminal = "ghostty",
     fileManager = "flea",
     musicPlayer = "ytm-rs",
 }
-
