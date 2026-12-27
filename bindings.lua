@@ -7,8 +7,8 @@ o.bind(v.appMod .. " + M", "Music Player", v.musicPlayer)
 o.bind(v.appMod .. " + D", "Discord", "rustcord")
 o.bind(v.appMod .. " + F", "File manager", v.fileManager)
 o.bind(v.appMod .. " + R", "Tsumiru", "flatpak run app.tsumiru.Tsumiru")
-o.bind(v.appMod .. " + S", "Local Send", "flatpak run org.localsend.localsend_app")
-
+o.bind(v.appMod .. " + S", "Local Send", "localsend")
+o.bind(v.appMod .. " + E", "Neovim", v.editor)
 
 -- manage windows
 o.bind(v.winMod .. " + F", "Toggle fullscreen", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
@@ -22,7 +22,6 @@ o.bind(v.winMod .. " + Z", "WTF? hyprctl reload", hl.dsp.exec_cmd("hyprctl reloa
 o.bind_toggle(v.winMod .. " + B", "Toggle top bar", "bar")
 o.bind(v.winMod .. " + P", "Screenshot", "omarchy-capture-screenshot")
 
-
 -- omarchy menus
 o.bind("SUPER + SPACE", "App menu", { ipc = "omarchy.dock.apps" })
 o.bind("SUPER + CTRL + SPACE", "Omarchy menu", "omarchy-menu toggle")
@@ -31,43 +30,42 @@ o.bind("SUPER + N", "Dismiss last notification", "omarchy-shell notifications di
 o.bind("SUPER + K", "Keybindings", "omarchy-menu-keybindings")
 o.bind("SUPER + I", "Install package", "omarchy-launch-floating-terminal-with-presentation omarchy-pkg-install")
 
-
 -- utilities
 local function send_shortcut_once(mods, key)
-    return function()
-        hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+	return function()
+		hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
 
-        hl.timer(function()
-            hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
-        end, { timeout = 50, type = "oneshot" })
-    end
+		hl.timer(function()
+			hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+		end, { timeout = 50, type = "oneshot" })
+	end
 end
 
 -- Lean on the terminal tag from default/hypr/apps/terminals.lua so there's one
 -- definition of what counts as a terminal. Dynamic tags carry a trailing "*".
 local function active_window_is_terminal()
-    local window = hl.get_active_window()
-    if not window then
-        return false
-    end
+	local window = hl.get_active_window()
+	if not window then
+		return false
+	end
 
-    for _, tag in ipairs(window.tags or {}) do
-        if tag:gsub("%*$", "") == "terminal" then
-            return true
-        end
-    end
+	for _, tag in ipairs(window.tags or {}) do
+		if tag:gsub("%*$", "") == "terminal" then
+			return true
+		end
+	end
 
-    return false
+	return false
 end
 
 local function universal_clipboard_shortcut(default_mods, default_key, terminal_mods, terminal_key)
-    return function()
-        if active_window_is_terminal() then
-            send_shortcut_once(terminal_mods, terminal_key)()
-        else
-            send_shortcut_once(default_mods, default_key)()
-        end
-    end
+	return function()
+		if active_window_is_terminal() then
+			send_shortcut_once(terminal_mods, terminal_key)()
+		else
+			send_shortcut_once(default_mods, default_key)()
+		end
+	end
 end
 
 o.bind("SUPER + C", "Universal copy", universal_clipboard_shortcut("CTRL", "C", "CTRL", "Insert"))
@@ -75,11 +73,9 @@ o.bind("SUPER + V", "Universal paste", universal_clipboard_shortcut("CTRL", "V",
 o.bind("SUPER + X", "Universal cut", universal_clipboard_shortcut("CTRL", "X"))
 o.bind("SUPER + CTRL + V", "Clipboard Manager", "omarchy-shell shell toggle omarchy.clipboard")
 
-
-
 -- flea --default: begin. Written by `flea --default`; `flea --default off` removes the block whole.
 hl.unbind("SUPER + SHIFT + F")
-o.bind("SUPER + SHIFT + F", "File manager", { launch = 'flea --gui' })
+o.bind("SUPER + SHIFT + F", "File manager", { launch = "flea --gui" })
 hl.unbind("SUPER + ALT + SHIFT + F")
 o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", { launch = 'flea --gui "$(omarchy-cmd-terminal-cwd)"' })
 -- flea --default: end.
